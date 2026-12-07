@@ -5,7 +5,6 @@ use std::{
     env::current_dir,
 };
 
-
 fn main() -> io::Result<()> {
     let mut whoami = Command::new("whoami");
     let output = whoami.output()?;
@@ -25,7 +24,7 @@ fn main() -> io::Result<()> {
     let root = current_dir()?;
     println!("cwd: {}", root.to_str().unwrap());
 
-    for c in fs::read_dir(".").expect("Things to work.") {
+    for c in fs::read_dir(&root).expect("Things to work.") {
         match c {
             Ok(item) => {
                 if item.path().is_dir() {
